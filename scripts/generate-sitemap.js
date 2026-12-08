@@ -9,7 +9,9 @@ const sitemapEntries = [
   { url: 'https://jjandcompany.net/', changefreq: 'daily', priority: '1.0' },
   { url: 'https://jjandcompany.net/products.html', changefreq: 'weekly', priority: '0.9' },
   { url: 'https://jjandcompany.net/dealer.html', changefreq: 'weekly', priority: '0.9' },
+  { url: 'https://jjandcompany.net/resources.html', changefreq: 'weekly', priority: '0.85' },
   { url: 'https://jjandcompany.net/about.html', changefreq: 'monthly', priority: '0.7' },
+  { url: 'https://jjandcompany.net/career.html', changefreq: 'monthly', priority: '0.7' },
   { url: 'https://jjandcompany.net/contact.html', changefreq: 'monthly', priority: '0.7' },
   { url: 'https://jjandcompany.net/privacy-policy.html', changefreq: 'yearly', priority: '0.3' },
 

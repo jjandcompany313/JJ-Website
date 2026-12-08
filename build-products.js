@@ -37,7 +37,7 @@ function escapeHtml(text) {
 
 function getHeaderHtml(activeNav = 'products') {
   return `
-  <!-- Main Header -->
+  <!-- Main Header: Clean, Minimal, Integrated -->
   <header class="site-header">
     <div class="container header-container">
       <a href="/" class="brand-logo" title="JJ &amp; Company Home">
@@ -47,20 +47,35 @@ function getHeaderHtml(activeNav = 'products') {
         </picture>
         <div class="brand-text">
           <span class="brand-name">JJ &amp; COMPANY</span>
-          <span class="brand-tagline">Paint Accessories Manufacturer</span>
+          <span class="brand-tagline">Paint Applicator Manufacturer</span>
         </div>
       </a>
 
       <nav class="nav-menu" aria-label="Main Navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/products.html" class="nav-link active">Catalog</a>
+        <div class="nav-item-dropdown">
+          <a href="/products.html" class="nav-link active dropdown-link-btn" aria-haspopup="true">
+            <span>Product</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="nav-dropdown-panel" role="menu">
+            <a href="/products/rollers.html" class="nav-dropdown-item" role="menuitem">Roller</a>
+            <a href="/products/brushes.html" class="nav-dropdown-item" role="menuitem">Brush</a>
+            <a href="/products/maruti-auto-gloss-thinner.html" class="nav-dropdown-item" role="menuitem">Thinner</a>
+            <a href="/products/nico-wood-polish.html" class="nav-dropdown-item" role="menuitem">Polish</a>
+            <a href="/products/cumi-abrasives-machine-paper.html" class="nav-dropdown-item" role="menuitem">Sand Papers</a>
+            <a href="/products/wooden-steel-pata.html" class="nav-dropdown-item" role="menuitem">Scraper</a>
+          </div>
+        </div>
+        <a href="/resources.html" class="nav-link">Resources</a>
         <a href="/dealer.html" class="nav-link">Dealership</a>
-        <a href="/about.html" class="nav-link">About</a>
-        <a href="/contact.html" class="nav-link">Contact</a>
+        <a href="/career.html" class="nav-link">Career</a>
+        <a href="/contact.html" class="nav-link">Contact US</a>
       </nav>
 
       <div class="header-cta-group">
-        <a href="/assets/docs/JJ_Company_Master_Catalogue_2026.pdf" download class="btn btn-secondary btn-sm">${SVG_PDF} Master Catalogue</a>
+        <a href="/assets/docs/JJ_Company_Master_Catalogue_2026.pdf" download class="btn btn-secondary btn-sm" aria-label="Download Master Catalogue">
+          ${SVG_PDF} <span>Catalogue (PDF)</span>
+        </a>
         <button id="mobileToggle" class="mobile-toggle" aria-label="Open Navigation Menu">${SVG_MENU}</button>
       </div>
     </div>
@@ -68,7 +83,7 @@ function getHeaderHtml(activeNav = 'products') {
 
   <!-- Mobile Drawer -->
   <div id="mobileBackdrop" class="mobile-backdrop"></div>
-  <aside id="mobileDrawer" class="mobile-nav-drawer" aria-label="Mobile Menu">
+  <aside id="mobileDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
     <div>
       <div class="mobile-drawer-header">
         <div class="brand-logo">
@@ -81,154 +96,161 @@ function getHeaderHtml(activeNav = 'products') {
         <button id="mobileClose" class="mobile-toggle" aria-label="Close Menu">${SVG_CLOSE}</button>
       </div>
       <nav class="mobile-nav-links">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/products.html" class="nav-link active">Catalog</a>
-        <a href="/dealer.html" class="nav-link">Dealership</a>
-        <a href="/about.html" class="nav-link">About</a>
-        <a href="/contact.html" class="nav-link">Contact</a>
+        <div class="mobile-dropdown-wrapper" id="mobileProductDropdown">
+          <button type="button" class="mobile-dropdown-toggle" id="mobileProductToggle" aria-expanded="false" aria-controls="mobileProductMenu">
+            <span class="mobile-dropdown-toggle-text">1. Product Range</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="mobile-dropdown-menu" id="mobileProductMenu" role="region" aria-labelledby="mobileProductToggle">
+            <a href="/products/rollers.html" class="mobile-dropdown-item">
+              <span class="mobile-dropdown-bullet">1</span>
+              <div class="mobile-dropdown-item-text">
+                <span class="mobile-dropdown-item-title">Roller</span>
+                <span class="mobile-dropdown-item-desc">Wall Fin® cage rollers &amp; refills</span>
+              </div>
+            </a>
+            <a href="/products/brushes.html" class="mobile-dropdown-item">
+              <span class="mobile-dropdown-bullet">2</span>
+              <div class="mobile-dropdown-item-text">
+                <span class="mobile-dropdown-item-title">Brush</span>
+                <span class="mobile-dropdown-item-desc">Panama™ pure &amp; synthetic brushes</span>
+              </div>
+            </a>
+            <a href="/products/maruti-auto-gloss-thinner.html" class="mobile-dropdown-item">
+              <span class="mobile-dropdown-bullet">3</span>
+              <div class="mobile-dropdown-item-text">
+                <span class="mobile-dropdown-item-title">Thinner</span>
+                <span class="mobile-dropdown-item-desc">Maruti auto gloss solvent thinner</span>
+              </div>
+            </a>
+            <a href="/products/nico-wood-polish.html" class="mobile-dropdown-item">
+              <span class="mobile-dropdown-bullet">4</span>
+              <div class="mobile-dropdown-item-text">
+                <span class="mobile-dropdown-item-title">Polish</span>
+                <span class="mobile-dropdown-item-desc">Nico French &amp; wood polish</span>
+              </div>
+            </a>
+            <a href="/products/cumi-abrasives-machine-paper.html" class="mobile-dropdown-item">
+              <span class="mobile-dropdown-bullet">5</span>
+              <div class="mobile-dropdown-item-text">
+                <span class="mobile-dropdown-item-title">Sand Papers</span>
+                <span class="mobile-dropdown-item-desc">Cumi abrasive sheets &amp; discs</span>
+              </div>
+            </a>
+            <a href="/products/wooden-steel-pata.html" class="mobile-dropdown-item">
+              <span class="mobile-dropdown-bullet">6</span>
+              <div class="mobile-dropdown-item-text">
+                <span class="mobile-dropdown-item-title">Scraper</span>
+                <span class="mobile-dropdown-item-desc">Stainless steel &amp; wooden putty pata</span>
+              </div>
+            </a>
+            <a href="/products.html" class="mobile-dropdown-all">
+              <span>View All Products</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+        </div>
+        <a href="/resources.html" class="nav-link">2. Resources</a>
+        <a href="/dealer.html" class="nav-link">3. Dealership</a>
+        <a href="/career.html" class="nav-link">4. Career</a>
+        <a href="/contact.html" class="nav-link">5. Contact US</a>
       </nav>
     </div>
-    <div>
-      <a href="/assets/docs/JJ_Company_Master_Catalogue_2026.pdf" download class="btn btn-primary btn-block" style="margin-bottom: 10px;">${SVG_PDF} Download Master Catalogue (PDF)</a>
-      <a href="https://wa.me/919422775429" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-whatsapp btn-block">${SVG_WA} Chat on WhatsApp</a>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <a href="/assets/docs/JJ_Company_Master_Catalogue_2026.pdf" download class="btn btn-primary btn-block">${SVG_PDF} <span>Master Catalogue (PDF)</span></a>
+      <a href="https://wa.me/919422775429" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-whatsapp btn-block">${SVG_WA} <span>Chat on WhatsApp</span></a>
     </div>
   </aside>
   `;
 }
 
 function getFooterHtml() {
+  const isoToday = new Date().toISOString().split('T')[0];
   return `
-  <!-- Critical Footer Layout Styles -->
-  <style>
-    .footer-pre-bar { background-color: #181420; padding: 24px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); width: 100%; }
-    .footer-pre-inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; width: 100%; }
-    .footer-pre-heading { font-family: var(--font-heading); font-size: 1rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #FFFFFF; margin: 0; line-height: 1.35; }
-    .footer-pre-form { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 320px; flex-shrink: 0; }
-    .footer-pre-input { background-color: #FFFFFF; color: #111827; border: 1px solid #E2E8F0; border-radius: var(--radius-sm); padding: 10px 14px; font-size: var(--font-sm); outline: none; width: 100%; box-sizing: border-box; }
-    .footer-pre-btn { align-self: flex-start; background-color: var(--primary); color: #FFFFFF; font-weight: 800; font-size: var(--font-xs); letter-spacing: 0.08em; text-transform: uppercase; padding: 9px 26px; border: none; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-heading); }
-    .site-footer { background-color: #140520; color: #FFFFFF; padding: 52px 0 36px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); width: 100%; }
-    .wooster-footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 40px; align-items: start; width: 100%; }
-    .wooster-brand-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; }
-    .wooster-brand-name { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; letter-spacing: 0.06em; color: #FFFFFF; }
-    .wooster-tagline { margin: 10px 0 14px 0; font-size: var(--font-sm); color: #CBD5E1; font-weight: 500; line-height: 1.5; }
-    .wooster-address { font-style: normal; font-size: var(--font-xs); line-height: 1.7; color: #CBD5E1; letter-spacing: 0.02em; margin-bottom: 16px; }
-    .wooster-address strong { color: #FFFFFF; font-weight: 700; }
-    .wooster-legal-line { font-size: 0.72rem; color: #94A3B8; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; text-transform: uppercase; letter-spacing: 0.04em; font-family: var(--font-heading); }
-    .wooster-legal-line a { color: #CBD5E1; text-decoration: none; }
-    .wooster-legal-line a:hover { color: #FFFFFF; text-decoration: underline; }
-    .wooster-sep { color: #64748B; }
-    .wooster-col-title { font-family: var(--font-heading); font-size: var(--font-xs); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; margin: 0 0 16px 0; }
-    .wooster-nav-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-    .wooster-nav-links a { color: #CBD5E1; font-family: var(--font-heading); font-size: var(--font-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; }
-    .wooster-nav-links a:hover { color: #FFFFFF; }
-    .wooster-contact-info { font-size: var(--font-xs); color: #CBD5E1; line-height: 1.6; margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
-    .wooster-contact-info a { color: #CBD5E1; text-decoration: none; }
-    .wooster-contact-info a:hover { color: #FFFFFF; text-decoration: underline; }
-    .wooster-social-icons { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-    .wooster-social-btn { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--radius-sm); color: #FFFFFF; text-decoration: none; }
-    .wooster-social-btn:hover { background: var(--primary); border-color: var(--primary); color: #FFFFFF; transform: translateY(-2px); }
-    @media (max-width: 992px) { .wooster-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
-    @media (max-width: 576px) { .wooster-footer-grid { grid-template-columns: 1fr; gap: 28px; } .footer-pre-inner { flex-direction: column; align-items: flex-start; } .footer-pre-form { max-width: 100%; } }
-  </style>
-
-  <!-- Pre-Footer Strip: Wholesale & Trade Updates -->
-  <aside class="footer-pre-bar" aria-label="Trade Updates Subscription">
-    <div class="container footer-pre-inner">
-      <p class="footer-pre-heading">RECEIVE THE LATEST ARTICLES, ADVICE, AND UPDATES</p>
-      <form class="footer-pre-form" action="/contact.html" method="get">
-        <input type="email" name="email" class="footer-pre-input" placeholder="Enter your email..." required aria-label="Enter your email for trade updates">
-        <button type="submit" class="footer-pre-btn">JOIN</button>
-      </form>
-    </div>
-  </aside>
-
-  <!-- Wooster-Style Balanced 4-Column Footer -->
+  <!-- Manufacturer Colophon -->
   <footer class="site-footer">
     <div class="container">
-      <div class="wooster-footer-grid">
-        <!-- Col 1: Brand & Headquarters (Left) -->
-        <div class="wooster-col">
-          <a href="/" class="wooster-brand-logo" aria-label="JJ &amp; Company Home">
+      <div class="footer-colophon-grid">
+        <!-- Col 1: Identity & Legal -->
+        <div class="footer-colophon-identity">
+          <a href="/" class="footer-brand-mark" aria-label="JJ &amp; Company Home">
             <picture>
               <source srcset="/assets/images/jj-company-logo-nav.webp" type="image/webp">
-              <img src="/assets/images/jj-company-logo-nav.png" alt="JJ &amp; Company Logo" class="wooster-logo-img" width="38" height="38">
+              <img src="/assets/images/jj-company-logo-nav.png" alt="JJ &amp; Company Logo" class="footer-logo-img" width="36" height="36">
             </picture>
-            <span class="wooster-brand-name">JJ &amp; COMPANY</span>
+            <span class="footer-brand-name">JJ &amp; Company</span>
           </a>
-          <p class="wooster-tagline">Engineered for Professional Finish™</p>
-          <address class="wooster-address">
-            <strong>THE J. J. &amp; COMPANY</strong><br>
+          <p class="footer-descriptor">Commercial paint applicators, Wall Fin® rollers, and trade finishing tools.</p>
+          <address class="footer-address">
+            The J. J. &amp; Company<br>
             Plot No-8, Dixit Wadi, Pande Chowk Rd<br>
             Jalgaon, Maharashtra 425001<br>
-            GSTIN: 27ACXPN6682N1ZC
+            <span class="footer-gstin">GSTIN: 27ACXPN6682N1ZC</span>
           </address>
-          <div class="wooster-legal-line">
-            <span>&copy; <span id="currentYear">2026</span> JJ &amp; COMPANY</span>
-            <span class="wooster-sep">|</span>
-            <a href="/privacy-policy.html">PRIVACY</a>
-            <span class="wooster-sep">|</span>
-            <a href="/sitemap.xml">SITEMAP</a>
-            <span class="wooster-sep">|</span>
-            <span>HUBS:</span>
-            <a href="/locations/jalgaon.html">JALGAON</a>
-            <span class="wooster-sep">&middot;</span>
-            <a href="/locations/dhule.html">DHULE</a>
-            <span class="wooster-sep">&middot;</span>
-            <a href="/locations/nandurbar.html">NANDURBAR</a>
-            <span class="wooster-sep">&middot;</span>
-            <a href="/locations/buldhana.html">BULDHANA</a>
-            <span class="wooster-sep">&middot;</span>
-            <a href="/locations/madhya-pradesh.html">MADHYA PRADESH</a>
-          </div>
         </div>
 
-        <!-- Col 2: Navigation & Dealership (Left-Center) -->
-        <div class="wooster-col">
-          <p class="wooster-col-title">NAVIGATION</p>
-          <ul class="wooster-nav-links">
-            <li><a href="/">HOME</a></li>
-            <li><a href="/about.html">ABOUT US</a></li>
-            <li><a href="/dealer.html">DEALERSHIP</a></li>
-            <li><a href="/contact.html">CONTACT US</a></li>
-            <li><a href="/assets/docs/JJ_Company_Master_Catalogue_2026.pdf" download>CATALOGUE (PDF)</a></li>
+        <!-- Col 2: Navigation -->
+        <div class="footer-colophon-col">
+          <h3 class="footer-col-heading">Navigation</h3>
+          <ul class="footer-col-list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about.html">About the manufacturer</a></li>
+            <li><a href="/resources.html">Trade resources</a></li>
+            <li><a href="/dealer.html">Dealership network</a></li>
+            <li><a href="/career.html">Careers</a></li>
+            <li><a href="/contact.html">Contact desk</a></li>
           </ul>
         </div>
 
-        <!-- Col 3: Products (Right-Center) -->
-        <div class="wooster-col">
-          <p class="wooster-col-title">PRODUCTS</p>
-          <ul class="wooster-nav-links">
-            <li><a href="/products/rollers.html">WALLFIN™ ROLLERS</a></li>
-            <li><a href="/products/brushes.html">PANAMA BRUSHES</a></li>
-            <li><a href="/products/accessories.html">THINNERS &amp; POLISH</a></li>
-            <li><a href="/products/accessories.html">ABRASIVES &amp; PATA</a></li>
-            <li><a href="/products.html">ALL PRODUCTS</a></li>
+        <!-- Col 3: Product Range -->
+        <div class="footer-colophon-col">
+          <h3 class="footer-col-heading">Product range</h3>
+          <ul class="footer-col-list">
+            <li><a href="/products/rollers.html">Wall Fin® rollers</a></li>
+            <li><a href="/products/brushes.html">Panama™ brushes</a></li>
+            <li><a href="/products/maruti-auto-gloss-thinner.html">Maruti thinners</a></li>
+            <li><a href="/products/nico-wood-polish.html">Nico polish</a></li>
+            <li><a href="/products/cumi-abrasives-machine-paper.html">Abrasives &amp; sandpaper</a></li>
+            <li><a href="/products/wooden-steel-pata.html">Putty pata &amp; scrapers</a></li>
+            <li><a href="/products.html">All products</a></li>
           </ul>
         </div>
 
-        <!-- Col 4: Connect & Direct Inquiries (Right) -->
-        <div class="wooster-col">
-          <p class="wooster-col-title">CONNECT WITH US</p>
-          <div class="wooster-social-icons">
-            <a href="https://www.instagram.com/jjandcompany313/" target="_blank" rel="noopener noreferrer nofollow" class="wooster-social-btn" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        <!-- Col 4: Logistics & Dispatch -->
+        <div class="footer-colophon-col">
+          <h3 class="footer-col-heading">Direct trade dispatch</h3>
+          <p class="footer-col-text">Daily regional logistics dispatching across Maharashtra and Madhya Pradesh.</p>
+          <a href="/assets/docs/JJ_Company_Master_Catalogue_2026.pdf" download class="footer-catalog-link">
+            ${SVG_PDF}
+            <span>Catalogue (PDF)</span>
+          </a>
+          <div class="footer-social-row">
+            <a href="https://www.instagram.com/jjandcompany313/" target="_blank" rel="noopener noreferrer nofollow" class="footer-social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
             </a>
-            <a href="https://www.indiamart.com/kgn-works-pune/" target="_blank" rel="noopener noreferrer nofollow" class="wooster-social-btn" aria-label="IndiaMART">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <a href="https://www.indiamart.com/kgn-works-pune/" target="_blank" rel="noopener noreferrer nofollow" class="footer-social-link" aria-label="IndiaMART">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </a>
-            <a href="https://www.facebook.com/people/JJ-Company/61594625407272/" target="_blank" rel="noopener noreferrer nofollow" class="wooster-social-btn" aria-label="Facebook">
+            <a href="https://www.facebook.com/people/JJ-Company/61594625407272/" target="_blank" rel="noopener noreferrer nofollow" class="footer-social-link" aria-label="Facebook">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
-            <a href="https://wa.me/919422775429" target="_blank" rel="noopener noreferrer nofollow" class="wooster-social-btn" aria-label="WhatsApp">
+            <a href="https://wa.me/919422775429" target="_blank" rel="noopener noreferrer nofollow" class="footer-social-link" aria-label="WhatsApp">
               ${SVG_WA}
             </a>
           </div>
-          <div class="wooster-contact-info">
-            <span>Direct: <a href="tel:+919422775429">+91 94227 75429</a></span>
-            <span>Office: <a href="tel:+919890003539">+91 98900 03539</a></span>
-            <span>Email: <a href="mailto:jjandcompany313@gmail.com">jjandcompany313@gmail.com</a></span>
-          </div>
         </div>
+      </div>
+
+      <div class="footer-colophon-bottom">
+        <p class="footer-copyright">&copy; <span id="currentYear">2026</span> The J. J. &amp; Company. Commercial paint applicators &amp; trade tools. &bull; By <span class="author" itemprop="author">J. J. &amp; Company Technical &amp; Manufacturing Division</span> &bull; <time datetime="${isoToday}">Updated: ${isoToday}</time></p>
+        <div class="footer-meta-links">
+          <a href="/privacy-policy.html">Privacy policy</a>
+          <a href="/sitemap.xml">Sitemap</a>
+          <a href="/dealer.html">Trade terms</a>
+        </div>
+        <p class="footer-regional-hubs">
+          Regional trade hubs: <a href="/locations/jalgaon.html">Jalgaon</a>, <a href="/locations/dhule.html">Dhule</a>, <a href="/locations/nandurbar.html">Nandurbar</a>, <a href="/locations/buldhana.html">Buldhana</a>, <a href="/locations/madhya-pradesh.html">Madhya Pradesh</a>
+        </p>
       </div>
     </div>
   </footer>
@@ -339,6 +361,96 @@ function getWoosterMatrixHtml(p) {
   `;
 }
 
+function getProductTradeContentAndFaq(p, categoryObj) {
+  const sizesStr = (p.availableSizes && p.availableSizes.length > 0)
+    ? p.availableSizes.join(', ')
+    : 'standard commercial trade packs';
+  const specsEntries = Object.entries(p.specs || {});
+  const coreOrGrip = p.construction || p.handleGrip || (specsEntries[2] ? specsEntries[2][1] : 'Heavy-duty trade construction');
+  const material = p.fabricType || (p.specs && (p.specs['Fabric Type'] || p.specs['Bristle / Material'] || p.specs['Grade / Formulation'])) || categoryObj.shortName;
+  const surfaceUse = p.recommendedUse || p.shortDesc;
+
+  const isRoller = p.category === 'paint-rollers';
+  const isBrush = p.category === 'panama-brushes';
+
+  const sourcingLine = p.inHouseManufactured
+    ? `Manufactured directly at The J. J. &amp; Company production facility (Plot No-8, Dixit Wadi, Jalgaon), every batch of <strong>${escapeHtml(p.name)}</strong> under official registered brand <strong>Wall Fin®</strong> undergoes balanced core concentricity and nap retention checks before carton sealing.`
+    : isBrush
+      ? `Imported directly and supplied across Maharashtra and Madhya Pradesh from our Jalgaon distribution depo, <strong>${escapeHtml(p.name)}</strong> features computerized epoxy bristle potting and stainless ferrules so contractors experience zero loose hairs during cutting-in or trim work.`
+      : `Stocked in commercial wholesale packaging at our Jalgaon trade depot, <strong>${escapeHtml(p.name)}</strong> pairs with Wall Fin® paint rollers and Panama™ brushes so hardware retailers can source complete surface-preparation orders on a single GST invoice.`;
+
+  const faqs = [
+    {
+      q: `What surfaces and paints is ${p.name} best suited for?`,
+      a: `${p.name} is engineered for ${surfaceUse} Featuring ${material} with ${coreOrGrip}, it delivers reliable material transfer and clean edge finish on site.`
+    },
+    {
+      q: `What sizes and trade specifications are available for ${p.name}?`,
+      a: `${p.name} is stocked in ${sizesStr}. Construction specifications: ${specsEntries.slice(0, 4).map(([k, v]) => `${k}: ${v}`).join('; ')}.`
+    },
+    {
+      q: `How do hardware dealers order ${p.name} in wholesale from Jalgaon?`,
+      a: `Hardware stores, paint counters, and painting contractors across Jalgaon, Dhule, Nandurbar, Buldhana, and Madhya Pradesh can request direct factory-rate cartons via WhatsApp (+91 94227 75429) with same-day to 48-hour transport dispatch and full GST billing.`
+    }
+  ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
+  };
+
+  const tradeSectionHtml = `
+      <!-- Trade Application Overview & Direct Answer FAQ (SEO + AEO) -->
+      <section style="margin-bottom: 56px; padding-top: 32px; border-top: 1px solid var(--border-color);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px; align-items: start;">
+          <div>
+            <h2 style="font-size: 1.4rem; color: #FFFFFF; font-weight: 800; margin-bottom: 14px;">
+              Trade &amp; Application Guide: ${escapeHtml(p.name)}
+            </h2>
+            <p style="font-size: 0.96rem; color: var(--text-body); line-height: 1.7; margin-bottom: 14px;">
+              ${sourcingLine}
+            </p>
+            <p style="font-size: 0.94rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px;">
+              Built with <strong>${escapeHtml(coreOrGrip)}</strong> and <strong>${escapeHtml(material)}</strong>, this ${isRoller ? 'paint roller assembly' : (isBrush ? 'professional brush series' : 'surface preparation line')} is specifically tailored for <strong>${escapeHtml(surfaceUse)}</strong>.
+            </p>
+            <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; margin: 0;">
+              <strong>Regional Wholesale Supply:</strong> Dispatched daily to hardware counters across <a href="/locations/jalgaon.html" style="color: var(--medium-purple); text-decoration: underline;">Jalgaon</a>, <a href="/locations/dhule.html" style="color: var(--medium-purple); text-decoration: underline;">Dhule</a>, <a href="/locations/nandurbar.html" style="color: var(--medium-purple); text-decoration: underline;">Nandurbar</a>, <a href="/locations/buldhana.html" style="color: var(--medium-purple); text-decoration: underline;">Buldhana</a>, and <a href="/locations/madhya-pradesh.html" style="color: var(--medium-purple); text-decoration: underline;">Madhya Pradesh</a>.
+            </p>
+          </div>
+          <div>
+            <h2 style="font-size: 1.4rem; color: #FFFFFF; font-weight: 800; margin-bottom: 14px;">
+              Common Dealer Questions
+            </h2>
+            <div class="faq-dropdown-list">
+              ${faqs.map((item, idx) => `
+              <details class="faq-dropdown-item"${idx === 0 ? ' open' : ''}>
+                <summary class="faq-dropdown-trigger">
+                  <h3 class="faq-dropdown-question">${escapeHtml(item.q)}</h3>
+                  <span class="faq-dropdown-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </span>
+                </summary>
+                <div class="faq-dropdown-body">
+                  <p>${escapeHtml(item.a)}</p>
+                </div>
+              </details>`).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+  `;
+
+  return { faqJsonLd, tradeSectionHtml };
+}
+
 // 1. Generate Individual Product Pages
 data.products.forEach(p => {
   const pageUrl = `https://jjandcompany.net/products/${p.id}.html`;
@@ -348,20 +460,16 @@ data.products.forEach(p => {
   const waText = encodeURIComponent(`Hello JJ & Company, I am interested in wholesale dealer rates for: ${p.name}. Please share pricing.`);
   const waUrl = `https://wa.me/919422775429?text=${waText}`;
 
-  // Concise title strictly under 55 chars / 520px for Google SERP
   const cleanName = p.name.replace(/&amp;/g, '&');
-  const pageTitle = cleanName.length > 32
-    ? `${cleanName.slice(0, 30).trim()}... | JJ & Company`
-    : `${cleanName} | JJ & Company`;
+  const pageTitle = `${cleanName} | JJ & Company`;
 
-  // Concise meta description strictly under 145 chars for Google SERP
   let cleanMeta = p.shortDesc.replace(/"/g, '&quot;').replace(/\s+/g, ' ').trim();
-  if (cleanMeta.length > 138) {
-    cleanMeta = cleanMeta.slice(0, 135).replace(/\s+\S*$/, '') + '...';
+  if (cleanMeta.length > 155) {
+    cleanMeta = cleanMeta.slice(0, 152).replace(/\s+\S*$/, '') + '...';
   }
 
-  // Short product label for H2s to guarantee strictly <= 60 chars
-  const shortProdLabel = p.name.length > 28 ? p.name.slice(0, 26).trim() + '...' : p.name;
+  const fullProdLabel = p.name;
+  const { faqJsonLd, tradeSectionHtml } = getProductTradeContentAndFaq(p, categoryObj);
 
   // Build specs rows (NO MOQ anywhere)
   const specsRowsHtml = Object.entries(p.specs).map(([key, val]) => `
@@ -501,11 +609,13 @@ data.products.forEach(p => {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(pageTitle)}</title>
+  <meta name="author" content="J. J. &amp; Company">
   <meta name="description" content="${escapeHtml(cleanMeta)}">
 
   <link rel="canonical" href="${pageUrl}">
   <link rel="alternate" hreflang="en-IN" href="${pageUrl}">
   <link rel="alternate" hreflang="x-default" href="${pageUrl}">
+  <link rel="alternate" type="application/rss+xml" title="J. J. &amp; Company Feed" href="https://jjandcompany.net/feed.xml">
 
   <!-- High-Priority Font Preconnections (Eliminates Render Blocking & FCP Delay) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -537,12 +647,15 @@ data.products.forEach(p => {
   <meta name="twitter:description" content="${escapeHtml(p.shortDesc.slice(0, 155))}">
   <meta name="twitter:image" content="https://jjandcompany.net${p.pageImage}">
 
-  <!-- Structured Data: Product + Breadcrumbs -->
+  <!-- Structured Data: Product + Breadcrumbs + FAQ -->
   <script type="application/ld+json">
   ${JSON.stringify(productJsonLd, null, 2)}
   </script>
   <script type="application/ld+json">
   ${JSON.stringify(breadcrumbJsonLd, null, 2)}
+  </script>
+  <script type="application/ld+json">
+  ${JSON.stringify(faqJsonLd, null, 2)}
   </script>
 
   <!-- Google tag (gtag.js) -->
@@ -642,7 +755,7 @@ data.products.forEach(p => {
           ${getWoosterMatrixHtml(p)}
 
           <div style="background: rgba(147, 112, 219, 0.05); padding: 24px; border-radius: var(--radius-md); border: 1px solid rgba(147, 112, 219, 0.18); margin-bottom: 24px;">
-            <h2 style="font-size: 1.15rem; color: #FFFFFF; font-weight: 700; margin-bottom: 8px;">Wholesale Supply for ${escapeHtml(shortProdLabel)}</h2>
+            <h2 style="font-size: 1.15rem; color: #FFFFFF; font-weight: 700; margin-bottom: 8px;">Wholesale Supply for ${escapeHtml(fullProdLabel)}</h2>
             <p style="font-size: 0.88rem; color: var(--text-body); line-height: 1.5; margin-bottom: 16px;">
               Direct depo supply for hardware shops, paint counters, and regional stockists. Message our sales desk with your requirements for trade rates and dispatch schedules.
             </p>
@@ -660,8 +773,8 @@ data.products.forEach(p => {
             <a href="/assets/docs/JJ_Company_Master_Catalogue_2026.pdf" download class="btn btn-outline btn-sm">
               ${SVG_PDF} Download Master Catalogue (PDF)
             </a>
-            ${p.category === 'paint-rollers' ? '<a href="/assets/docs/Wall_Fin_Paint_Roller_Catalogue_2026.pdf" download class="btn btn-outline btn-sm">${SVG_PDF} Download Wall Fin Catalogue (PDF)</a>' : ''}
-            ${p.category === 'panama-brushes' ? '<a href="/assets/docs/JJ_Company_Panama_Brush_Catalog.pdf" download class="btn btn-outline btn-sm">${SVG_PDF} Download Panama Brush Catalogue (PDF)</a>' : ''}
+            ${p.category === 'paint-rollers' ? `<a href="/assets/docs/Wall_Fin_Paint_Roller_Catalogue_2026.pdf" download class="btn btn-outline btn-sm">${SVG_PDF} Download Wall Fin Catalogue (PDF)</a>` : ''}
+            ${p.category === 'panama-brushes' ? `<a href="/assets/docs/JJ_Company_Panama_Brush_Catalog.pdf" download class="btn btn-outline btn-sm">${SVG_PDF} Download Panama Brush Catalogue (PDF)</a>` : ''}
           </div>
         </div>
 
@@ -670,7 +783,7 @@ data.products.forEach(p => {
       <!-- Full Specifications Table -->
       <section style="margin-bottom: 56px;">
         <h2 style="font-size: 1.5rem; color: #FFFFFF; font-weight: 800; margin-bottom: 18px;">
-          ${escapeHtml(shortProdLabel)} Specifications
+          ${escapeHtml(fullProdLabel)} Specifications
         </h2>
         <div style="overflow-x: auto; border-radius: var(--radius-md);">
           <table style="width: 100%; border-collapse: collapse; background: rgba(147, 112, 219, 0.04); border: 1px solid rgba(147, 112, 219, 0.18);">
@@ -681,11 +794,13 @@ data.products.forEach(p => {
         </div>
       </section>
 
+      ${tradeSectionHtml}
+
       <!-- Related Products -->
       ${relatedHtml ? `
       <section style="border-top: 1px solid var(--border-color); padding-top: 40px; margin-bottom: 40px;">
         <div class="section-header" style="text-align: left; margin-bottom: 24px;">
-          <h2 style="font-size: 1.5rem; color: var(--text-main); font-weight: 800;">Companion Products for ${escapeHtml(shortProdLabel)}</h2>
+          <h2 style="font-size: 1.5rem; color: var(--text-main); font-weight: 800;">Companion Products for ${escapeHtml(fullProdLabel)}</h2>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
           ${relatedHtml}
@@ -713,8 +828,8 @@ const categoriesDef = [
     id: 'paint-rollers',
     name: 'Wall Fin® Paint Rollers',
     fileName: 'rollers.html',
-    title: 'Paint Rollers & Refills Factory Price | Wall Fin®',
-    metaDesc: 'Different types of paint rollers, long handle rollers & epoxy floor roller refills at factory price. Direct manufacturer supply from Jalgaon.',
+    title: 'Wall Fin® Paint Rollers & Refills Manufacturer — 9" Fixed & 38mm Core',
+    metaDesc: 'Direct manufacturer of Wall Fin® paint rollers, 38mm heavy cage rollers, 9-inch refills & epoxy floor rollers at wholesale factory rates from Jalgaon.',
     h1: 'Wall Fin® Paint Rollers &amp; Refills Range',
     badge: 'In-House Manufactured • Official Registered Brand ®',
     intro: 'Manufactured directly at our Jalgaon plant under official registered brand <strong>Wall Fin®</strong>. Built with solvent-proof polypropylene cores, high-density microfiber, and heavy-gauge cage frames across standard 20mm and heavy 38mm diameters.',
@@ -726,8 +841,8 @@ const categoriesDef = [
     id: 'panama-brushes',
     name: 'Panama Paint Brushes',
     fileName: 'brushes.html',
-    title: 'Panama Paint Brush Wholesale Price | JJ & Company',
-    metaDesc: 'Panama paint brush wholesale price. Industrial painting brushes, shed-free bristles, and bulk painting tools supplied direct from Jalgaon.',
+    title: 'Panama® Paint Brushes Wholesale Supplier — Swan, PVC & Bristle Range',
+    metaDesc: 'Authorized wholesale supplier of authentic Panama paint brushes. Panama Swan, 222, 996 PVC, and pure bristle brushes at direct trade rates from Jalgaon.',
     h1: 'Panama Paint Brushes Collection',
     badge: 'Direct Import • Signature Collection',
     intro: 'Directly imported from specialized brush manufacturing partners and distributed at direct wholesale rates. Built with 100% computerized epoxy bristle potting, stainless steel ferrules, and ergonomic handles to eliminate bristle shedding.',
@@ -739,8 +854,8 @@ const categoriesDef = [
     id: 'accessories',
     name: 'Finishing Accessories & Tools',
     fileName: 'accessories.html',
-    title: 'Paint Accessories Wholesale Market | JJ & Company',
-    metaDesc: 'Putty blade and scraper wholesale, Maruti thinners, Nico wood polish, Cumi abrasives and wall finishing tools wholesale from Jalgaon depo.',
+    title: 'Paint Thinners, Wood Polish & Abrasives Sandpaper Wholesale | JJ & Company',
+    metaDesc: 'Wholesale Maruti 2000 auto gloss thinners, Nico wood polish, Cumi abrasives machine paper & putty pata scrapers at direct factory rates from Jalgaon.',
     h1: 'Thinners, Polish, Abrasives &amp; Putty Pata',
     badge: 'Available Companion Range',
     intro: 'Wholesale surface preparation supplies for retail hardware stores and paint stockists. Complete companion stock of Maruti Auto Gloss thinners, Nico wood polish, Cumi abrasives, and precision putty pata.',
@@ -821,11 +936,13 @@ categoriesDef.forEach(cat => {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(cat.title)}</title>
+  <meta name="author" content="J. J. &amp; Company">
   <meta name="description" content="${escapeHtml(cat.metaDesc)}">
 
   <link rel="canonical" href="${pageUrl}">
   <link rel="alternate" hreflang="en-IN" href="${pageUrl}">
   <link rel="alternate" hreflang="x-default" href="${pageUrl}">
+  <link rel="alternate" type="application/rss+xml" title="J. J. &amp; Company Feed" href="https://jjandcompany.net/feed.xml">
 
   <!-- High-Priority Font Preconnections (Eliminates Render Blocking & FCP Delay) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
